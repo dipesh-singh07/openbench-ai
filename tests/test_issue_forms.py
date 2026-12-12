@@ -1,5 +1,6 @@
 """Check the repository's GitHub issue forms."""
 
+import re
 from pathlib import Path
 
 import pytest
@@ -48,6 +49,12 @@ def test_issue_forms(issue_template_dir: Path) -> None:
 
             field_id = item.get("id")
             assert isinstance(field_id, str) and field_id.strip(), f"{context}: missing id"
+            assert re.fullmatch(r"[A-Za-z0-9_-]+", field_id), f"{context}: invalid id {field_id!r}"
+            if "validations" in item:
+                validations = item["validations"]
+                assert isinstance(validations, dict), f"{context}: validations must be a mapping"
+                if "required" in validations:
+                    assert isinstance(validations["required"], bool), f"{context}: required must be a boolean"
             assert field_id not in field_ids, f"{context}: duplicate id {field_id!r}"
             field_ids.add(field_id)
 
