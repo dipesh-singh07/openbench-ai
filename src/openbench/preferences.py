@@ -473,6 +473,9 @@ class AnnotationImporter:
                 if None in row:
                     rows.append((line_no, {"__error__": "row has more cells than the header"}))
                     continue
+                if None in row.values():
+                    rows.append((line_no, {"__error__": "row has fewer cells than the header"}))
+                    continue
                 rows.append((line_no, AnnotationImporter._csv_row_to_record(row)))
             return rows
         for line_no, line in enumerate(text.split("\n"), start=1):

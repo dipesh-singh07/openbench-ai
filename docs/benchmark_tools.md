@@ -27,7 +27,8 @@ openbench import-dataset mmlu_math.csv --format mcq-csv --category math \
 - JSONL records are separated by physical newlines. Unicode line and paragraph separators inside
   a quoted prompt are preserved as text.
 - Quote CSV fields containing commas. Rows with more cells than the header are skipped
-  because the extra cells can shift the answer into the wrong column.
+  because the extra cells can shift the answer into the wrong column. Short rows are also skipped.
+  Use a comma to mark an explicitly empty cell.
 - Rows that cannot be converted are skipped and listed with the reason and their line number
   (for the `-json` formats, their item number in the array, counting from 1). The output is
   validated with the normal dataset loader.

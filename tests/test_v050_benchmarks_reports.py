@@ -613,3 +613,16 @@ def test_contamination_jsonl_corpus_keeps_unicode_line_separator(tmp_path):
 
     items = list(iter_corpus_texts(corpus))
     assert items == [(str(corpus), "alpha beta\u2028gamma delta")]
+
+
+def test_short_csv_rows_are_distinct_from_empty_cells(tmp_path):
+    from openbench.preferences import AnnotationImporter
+
+    src = tmp_path / "input.csv"
+    src.write_text("question,answer,note\nshort,yes\ncomplete,yes,\n", encoding="utf-8")
+    result = import_benchmark(src, "qa-csv", category="quiz")
+    assert result.skipped == [{"line": 2, "reason": "row has fewer cells than the header"}]
+    assert [record["expected_answer"] for record in result.records] == ["yes"]
+    rows = AnnotationImporter._read_rows(src)
+    assert rows[0] == (2, {"__error__": "row has fewer cells than the header"})
+    assert "__error__" not in rows[1][1]
