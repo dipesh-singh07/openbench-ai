@@ -138,3 +138,16 @@ def test_huggingface_adapter_check_connection_and_no_auto_download() -> None:
     health = hf.check_connection()
     assert health.available is False
     assert "transformers" in health.message
+
+
+def test_provider_list_exposes_aliases_in_text_and_json(capsys):
+    import json
+
+    from openbench.cli import main
+
+    assert main(["providers", "list", "--format", "json"]) == 0
+    providers = {p["provider_name"]: p for p in json.loads(capsys.readouterr().out)}
+    assert providers["openai_compatible"]["aliases"] == ["openai", "openai-compatible"]
+    assert providers["mock"]["aliases"] == []
+    assert main(["providers", "list"]) == 0
+    assert "openai_compatible (aliases: openai, openai-compatible)" in capsys.readouterr().out

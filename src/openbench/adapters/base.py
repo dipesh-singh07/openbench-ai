@@ -222,6 +222,7 @@ def list_registered_providers() -> list[dict[str, Any]]:
         result.append(
             {
                 "provider_name": cls.provider_name,
+                "aliases": sorted(key for key, target in PROVIDER_REGISTRY.items() if target is cls and key != name),
                 "description": cls.description,
                 "is_experimental": cls.is_experimental,
                 "is_mock": cls.is_mock,

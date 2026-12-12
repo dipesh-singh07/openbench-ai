@@ -2805,7 +2805,8 @@ def _handle_providers(args: argparse.Namespace) -> int:
             if isinstance(source, dict):
                 flags.append(f"plugin: {source.get('distribution') or source.get('entry_point')}")
             flag_str = f" [{', '.join(flags)}]" if flags else ""
-            print(f"  - {p['provider_name']}{flag_str}: {p['description']}")
+            aliases = f" (aliases: {', '.join(p['aliases'])})" if p["aliases"] else ""
+            print(f"  - {p['provider_name']}{aliases}{flag_str}: {p['description']}")
         return 0
 
     if args.providers_action == "check":
